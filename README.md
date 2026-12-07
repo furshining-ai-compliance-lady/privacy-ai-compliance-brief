@@ -21,3 +21,11 @@
 - 需要能检索网页并打开原文的宿主。本包不附 API 密钥、不含自动化任务，也不承诺所有客户端都可直接安装。
 
 内容供信息参考，不构成法律意见。具体适用情况请检查原文。
+
+## 版权与许可
+
+《隐私与 AI 合规晨报 Skill》由 Furshining_AI compliance Lady
+（[@furshining-ai-compliance-lady](https://github.com/furshining-ai-compliance-lady)）创建。
+
+Copyright © 2026 Furshining_AI compliance Lady.
+本仓库的原创内容按 [MIT 许可证](LICENSE) 提供。引用的监管文件及第三方材料不在本仓库的授权范围内。
