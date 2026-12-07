@@ -1,0 +1,39 @@
+version: 1
+canonical_event:
+  required: [event_id, title, jurisdiction, authority, event_type, status, source_records, importance_score, confidence_score]
+  fields:
+    event_id: "Stable ID: jurisdiction + authority + instrument/case/action + procedural stage + date"
+    development_thread_id: "Stable ID linking distinct stages of one policy, case, or enforcement matter"
+    title: "Neutral factual title; no promotional language"
+    jurisdiction: ["ISO-like jurisdiction labels"]
+    authority: "Issuer, court, regulator, or legislature"
+    event_type: [legislation_adopted, legislation_proposed, legislation_effective, regulation_adopted, regulation_proposed, regulatory_guidance, public_consultation, enforcement_action, investigation, administrative_penalty, court_judgment, court_order, settlement, policy_statement, standards_framework, implementation_update, deadline_change, enterprise_policy_change, other]
+    instrument_or_case: "Name and identifier, or unknown"
+    dates: {event_date: "YYYY-MM-DD or unknown", publication_date: "YYYY-MM-DD or unknown", effective_date: "YYYY-MM-DD, not_applicable, or unknown"}
+    legal_status: [binding, non_binding, proposed, consultation, investigation, decided, reported_unconfirmed, unknown]
+    topics: [privacy, data_protection, AI_governance, automated_decision_making, biometrics, cross_border_data, AI_training_data, cybersecurity, sectoral]
+    affected_entities: ["organisation categories, sectors, or named parties"]
+    fact: "What the primary or official source states"
+    interpretation: "Carefully attributed explanation; optional"
+    practical_implication: "Review point, never unsupported legal advice"
+    previous_state: "Prior known position or none"
+    what_changed: "New legal, procedural, enforcement, or deadline change"
+    what_remains_unchanged: "Optional anti-overstatement field"
+    scoring_inputs: {legal_effect: 1, scope: 1, urgency: 1, novelty: 1}
+    importance_score: "0-100; calculated exclusively under scoring_rules.yaml"
+    priority: [P0, P1, P2, P3]
+    claim_evidence: {occurrence: "finding + citation or unknown", legal_effect: "finding + citation or unknown", effective_date: "finding + citation or unknown"}
+    confidence_score: 0
+    confidence_label: [Confirmed, Official_but_incomplete, Developing, Unverified]
+    status: [candidate, verified, selected, watchlist, excluded]
+    briefing_placement: [daily, weekly, none]
+    briefing_label: [NEW, CONTINUING_THREAD, CONTEXTUAL_MONITORING, none]
+    selection_basis: "daily_priority | daily_business | pending_media | weekly_recap | excluded"
+    source_records:
+      - {source_name: "Registry or discovered-source name", tier: "S0-S4 or C (company first-party)", url: "Direct document or article URL", publication_date: "YYYY-MM-DD or unknown", last_modified: "YYYY-MM-DD or unknown", source_change_type: "new_publication | material_update | unknown", role: "operative_authority | official_confirmation | interpretation | discovery | context"}
+    reason_for_selection: ["Concise score-based reasons"]
+    audit: {first_seen_at: "ISO-8601 timestamp", last_verified_at: "ISO-8601 timestamp", prior_event_id: "event_id or none", excluded_reason: "text or none"}
+deduplication:
+  exact_match_keys: [jurisdiction, authority, instrument_or_case, event_type, event_date]
+  probable_match_factors: [same_authority, same_action, same_subject, same_target, narrow_date_window]
+  never_merge: [proposal_and_adoption, adoption_and_effective_date, investigation_and_decision, judgment_and_appeal, guidance_and_enforcement]

@@ -1,0 +1,149 @@
+version: 1
+purpose: >-
+  Starter registry for global AI, privacy, and data-protection intelligence.
+  Verify source availability and current URLs during each implementation cycle.
+monitoring_policy:
+  check: [new_publications, material_updates_to_existing_pages]
+  material_update_indicators: [substantive_text_change, legal_status_change, effective_date_change, new_operative_document, revised_guidance]
+  ignore: [navigation_changes, typographic_corrections, republished_unchanged_commentary]
+source_tiers:
+  S0: {role: legal_authority, permitted_as_sole_basis_for_p0_p1: true}
+  S1: {role: official_institution, permitted_as_sole_basis_for_p0_p1: true}
+  S2: {role: professional_analysis, permitted_as_sole_basis_for_p0_p1: false}
+  S3: {role: independent_reporting, permitted_as_sole_basis_for_p0_p1: false}
+  S4: {role: discovery_only, permitted_as_sole_basis_for_p0_p1: false}
+
+sources:
+  - {name: EUR-Lex, jurisdiction: EU, tier: S0, type: legislation_database, priority: critical, url: "https://eur-lex.europa.eu", topics: [AI_Act, GDPR, data, digital_regulation]}
+  - {name: Court of Justice of the European Union, jurisdiction: EU, tier: S0, type: court, priority: critical, url: "https://curia.europa.eu", topics: [privacy, data, AI, litigation]}
+  - {name: European Data Protection Board, jurisdiction: EU, tier: S1, type: regulator, priority: critical, url: "https://www.edpb.europa.eu", topics: [GDPR, privacy, AI, cross_border_data]}
+  - {name: European Data Protection Supervisor, jurisdiction: EU, tier: S1, type: regulator, priority: high, url: "https://www.edps.europa.eu", topics: [privacy, EU_institutions, AI]}
+  - {name: European Commission Digital Strategy and AI Office, jurisdiction: EU, tier: S1, type: regulator, priority: critical, url: "https://digital-strategy.ec.europa.eu", topics: [AI_Act, GPAI, AI_governance]}
+  - {name: CNIL, jurisdiction: France, tier: S1, type: regulator, priority: high, url: "https://www.cnil.fr", topics: [privacy, AI, enforcement]}
+  - {name: Data Protection Commission, jurisdiction: Ireland, tier: S1, type: regulator, priority: high, url: "https://www.dataprotection.ie", topics: [privacy, enforcement, cross_border_data]}
+  - {name: Garante per la protezione dei dati personali, jurisdiction: Italy, tier: S1, type: regulator, priority: high, url: "https://www.gpdp.it", topics: [privacy, AI, enforcement]}
+  - {name: Autoriteit Persoonsgegevens, jurisdiction: Netherlands, tier: S1, type: regulator, priority: high, url: "https://autoriteitpersoonsgegevens.nl", topics: [privacy, AI, enforcement]}
+  - {name: Agencia Española de Protección de Datos, jurisdiction: Spain, tier: S1, type: regulator, priority: high, url: "https://www.aepd.es", topics: [privacy, AI, enforcement]}
+  - {name: Federal Commissioner for Data Protection and Freedom of Information, jurisdiction: Germany, tier: S1, type: regulator, priority: high, url: "https://www.bfdi.bund.de", topics: [privacy, AI, enforcement]}
+  - {name: Information Commissioner's Office, jurisdiction: UK, tier: S1, type: regulator, priority: critical, url: "https://ico.org.uk", topics: [privacy, AI, data_protection, enforcement]}
+  - {name: GOV.UK, jurisdiction: UK, tier: S1, type: government, priority: high, url: "https://www.gov.uk", topics: [legislation, AI_policy, data_protection]}
+  - {name: Federal Trade Commission, jurisdiction: US, tier: S1, type: regulator, priority: critical, url: "https://www.ftc.gov", topics: [privacy, AI, consumer_protection, enforcement]}
+  - {name: National Institute of Standards and Technology, jurisdiction: US, tier: S1, type: standards_body, priority: high, url: "https://www.nist.gov", topics: [AI_governance, standards, AI_RMF]}
+  - {name: Department of Justice, jurisdiction: US, tier: S1, type: government, priority: high, url: "https://www.justice.gov", topics: [privacy, AI, antitrust, civil_rights]}
+  - {name: Securities and Exchange Commission, jurisdiction: US, tier: S1, type: regulator, priority: medium, url: "https://www.sec.gov", topics: [financial_services, AI, disclosure, enforcement]}
+  - {name: Department of Health and Human Services, jurisdiction: US, tier: S1, type: government, priority: medium, url: "https://www.hhs.gov", topics: [healthcare, privacy, AI, enforcement]}
+  - {name: Equal Employment Opportunity Commission, jurisdiction: US, tier: S1, type: regulator, priority: medium, url: "https://www.eeoc.gov", topics: [employment, AI, automated_decision_making]}
+  - {name: Consumer Financial Protection Bureau, jurisdiction: US, tier: S1, type: regulator, priority: medium, url: "https://www.consumerfinance.gov", topics: [financial_services, AI, consumer_protection]}
+  - {name: California Privacy Protection Agency, jurisdiction: California_US, tier: S1, type: regulator, priority: critical, url: "https://cppa.ca.gov", topics: [privacy, automated_decision_making, regulations]}
+  - {name: California Attorney General, jurisdiction: California_US, tier: S1, type: regulator, priority: high, url: "https://oag.ca.gov", topics: [privacy, enforcement]}
+  - {name: Cyberspace Administration of China, jurisdiction: China, tier: S1, type: regulator, priority: critical, url: "https://www.cac.gov.cn", topics: [AI, algorithms, generative_AI, data, cross_border_data]}
+  - {name: National People's Congress, jurisdiction: China, tier: S0, type: legislature, priority: critical, url: "http://www.npc.gov.cn", topics: [legislation, privacy, data, AI]}
+  - {name: State Council of the PRC, jurisdiction: China, tier: S1, type: government, priority: high, url: "https://www.gov.cn", topics: [regulations, data, AI]}
+  - {name: Ministry of Industry and Information Technology, jurisdiction: China, tier: S1, type: regulator, priority: high, url: "https://www.miit.gov.cn", topics: [AI, data, telecom]}
+  - {name: State Administration for Market Regulation, jurisdiction: China, tier: S1, type: regulator, priority: high, url: "https://www.samr.gov.cn", topics: [AI, data, consumer_protection, enforcement]}
+  - {name: Supreme People's Court, jurisdiction: China, tier: S1, type: court, priority: critical, url: "https://www.court.gov.cn", topics: [privacy, data, AI, litigation]}
+  - {name: National Data Administration, jurisdiction: China, tier: S1, type: government, priority: high, url: "https://www.nda.gov.cn", topics: [data, AI, data_governance, data_infrastructure]}
+  - {name: Ministry of Justice of the PRC, jurisdiction: China, tier: S1, type: government, priority: high, url: "https://www.moj.gov.cn", topics: [legislation, regulations, data, AI]}
+  - {name: Supreme People's Procuratorate, jurisdiction: China, tier: S1, type: prosecutor, priority: high, url: "https://www.spp.gov.cn", topics: [privacy, data, AI, enforcement]}
+  - {name: Personal Data Protection Commission, jurisdiction: Singapore, tier: S1, type: regulator, priority: high, url: "https://www.pdpc.gov.sg", topics: [privacy, AI, enforcement]}
+  - {name: Infocomm Media Development Authority, jurisdiction: Singapore, tier: S1, type: regulator, priority: high, url: "https://www.imda.gov.sg", topics: [AI_governance, AI_verify, digital_regulation]}
+  - {name: Personal Information Protection Commission, jurisdiction: Japan, tier: S1, type: regulator, priority: high, url: "https://www.ppc.go.jp", topics: [privacy, AI, cross_border_data]}
+  - {name: Ministry of Economy Trade and Industry, jurisdiction: Japan, tier: S1, type: government, priority: medium, url: "https://www.meti.go.jp", topics: [AI_policy, digital_policy]}
+  - {name: Ministry of Internal Affairs and Communications, jurisdiction: Japan, tier: S1, type: government, priority: medium, url: "https://www.soumu.go.jp", topics: [AI_policy, telecom, privacy]}
+  - {name: Personal Information Protection Commission, jurisdiction: South_Korea, tier: S1, type: regulator, priority: high, url: "https://www.pipc.go.kr", topics: [privacy, AI, enforcement]}
+  - {name: Ministry of Science and ICT, jurisdiction: South_Korea, tier: S1, type: government, priority: medium, url: "https://www.msit.go.kr", topics: [AI_policy, digital_policy]}
+  - {name: Office of the Australian Information Commissioner, jurisdiction: Australia, tier: S1, type: regulator, priority: high, url: "https://www.oaic.gov.au", topics: [privacy, AI, enforcement]}
+  - {name: Office of the Privacy Commissioner of Canada, jurisdiction: Canada, tier: S1, type: regulator, priority: high, url: "https://www.priv.gc.ca", topics: [privacy, AI, enforcement]}
+  - {name: Autoridade Nacional de Proteção de Dados, jurisdiction: Brazil, tier: S1, type: regulator, priority: medium, url: "https://www.gov.br/anpd", topics: [privacy, AI, enforcement]}
+  - {name: Ministry of Electronics and Information Technology, jurisdiction: India, tier: S1, type: government, priority: medium, url: "https://www.meity.gov.in", topics: [data, AI, digital_policy]}
+  - {name: IAPP, jurisdiction: global, tier: S2, type: professional_media, priority: high, url: "https://iapp.org", topics: [privacy, AI_governance, global]}
+  - {name: Covington Insights, jurisdiction: global, tier: S2, type: legal_analysis, priority: medium, url: "https://www.cov.com/en/insights", topics: [privacy, AI, enforcement]}
+  - {name: DLA Piper Intelligence, jurisdiction: global, tier: S2, type: legal_analysis, priority: medium, url: "https://www.dlapiper.com/en/insights", topics: [privacy, AI, digital_regulation]}
+  - {name: Bird & Bird Insights, jurisdiction: global, tier: S2, type: legal_analysis, priority: medium, url: "https://www.twobirds.com/en/insights", topics: [privacy, AI, technology]}
+  - {name: Reuters, jurisdiction: global, tier: S3, type: independent_reporting, priority: high, url: "https://www.reuters.com", topics: [regulation, enforcement, litigation]}
+
+discovery_channels:
+  - name: Curated Chinese legal public accounts and newsletters
+    jurisdiction: China
+    tier: S4
+    type: secondary_commentary
+    languages: [zh]
+    role: discovery_only
+    handling: "Extract the claimed authority, document, case, or decision; locate an S0/S1 source before reporting it as fact."
+  - name: Public social posts and practitioner commentary
+    jurisdiction: global
+    tier: S4
+    type: secondary_commentary
+    languages: [en, zh, local]
+    role: discovery_only
+    handling: "Use only to generate leads; do not cite as sole confirmation of a legal development."
+
+operating_rules:
+  - Use S2-S4 for discovery and context, then seek S0/S1 confirmation for P0/P1.
+  - Treat regulator speeches and voluntary standards as non-binding unless an operative source states otherwise.
+  - Use country or language-specific sources as supplements when the registry does not cover a material development.
+  - Treat social posts, newsletters, and public-account articles as S4 even when their author is reputable.
+
+# A source's homepage is not, by itself, an adequate daily check route. The
+# runtime must record a result for every source that is due under run_config.
+check_profiles:
+  default:
+    minimum_routes: [official_news_or_press, official_instruments_or_decisions]
+    required_status_values: [checked, unavailable, not_due]
+    completion_evidence: [retrieved_at, checked_routes, search_terms_used]
+  China:
+    language: zh
+    baseline_terms: [人工智能, 生成式人工智能, 算法, 数据, 个人信息, 深度合成]
+    source_overrides:
+      Supreme People's Court:
+        routes: [权威发布, 要闻, 审判业务, 指导案例]
+        query_terms: [人工智能, 数据, 个人信息, 算法, 司法解释, 意见, 指导案例]
+        event_types: [court_judgment, court_order, regulatory_guidance, implementation_update]
+      Cyberspace Administration of China:
+        routes: [中央网信办新闻, 政策法规, 通知公告]
+        query_terms: [人工智能, 生成式人工智能, 算法, 深度合成, 数据出境, 个人信息]
+      National People's Congress:
+        routes: [法律, 法律草案, 立法动态]
+        query_terms: [人工智能, 数据, 个人信息, 网络]
+      State Council of the PRC:
+        routes: [政策, 行政法规, 部门文件]
+        query_terms: [人工智能, 数据, 个人信息, 算法]
+      National Data Administration:
+        routes: [政策发布, 政策解读, 通知公告]
+        query_terms: [人工智能, 高质量数据集, 数据流通, 数据产权, 数据基础制度]
+      Ministry of Justice of the PRC:
+        routes: [行政法规, 规章, 公开征求意见]
+        query_terms: [人工智能, 数据, 个人信息, 网络]
+      Supreme People's Procuratorate:
+        routes: [权威发布, 公益诉讼, 指导性案例]
+        query_terms: [人工智能, 数据, 个人信息, 算法]
+
+# Reconcile this default-profile baseline whenever registry membership changes.
+core_daily_expected_sources:
+- EUR-Lex
+- Court of Justice of the European Union
+- European Data Protection Board
+- European Data Protection Supervisor
+- European Commission Digital Strategy and AI Office
+- CNIL
+- Data Protection Commission
+- Garante per la protezione dei dati personali
+- Autoriteit Persoonsgegevens
+- "Agencia Espa\xF1ola de Protecci\xF3n de Datos"
+- Federal Commissioner for Data Protection and Freedom of Information
+- Information Commissioner's Office
+- GOV.UK
+- Federal Trade Commission
+- National Institute of Standards and Technology
+- Department of Justice
+- California Privacy Protection Agency
+- California Attorney General
+- Cyberspace Administration of China
+- National People's Congress
+- State Council of the PRC
+- Ministry of Industry and Information Technology
+- State Administration for Market Regulation
+- Supreme People's Court
+- National Data Administration
+- Ministry of Justice of the PRC
+- Supreme People's Procuratorate

@@ -1,0 +1,151 @@
+version: 3
+state:
+  storage_root: .legal-regulatory-intelligence
+  storage_rule: Create this directory in the monitoring workspace, never inside the
+    installed skill package.
+  event_store: .legal-regulatory-intelligence/events.jsonl
+  source_state_store: .legal-regulatory-intelligence/sources.jsonl
+  snapshot_directory: .legal-regulatory-intelligence/snapshots
+  development_thread_lookback_months: 24
+run:
+  timezone: Asia/Shanghai
+  primary_calendar_days: 3
+  brief_calendar_days: 7
+  rescan_overlap: true
+  outage_recovery: backfill_from_last_contiguous_coverage
+  source_access_gap: Record every due route not covered through cutoff.
+coverage_completion:
+  default_profile: core_daily
+  profiles:
+    core_daily:
+      jurisdictions:
+      - EU
+      - France
+      - Ireland
+      - Italy
+      - Netherlands
+      - Spain
+      - Germany
+      - UK
+      - US
+      - California_US
+      - China
+      required_priorities:
+      - critical
+      - high
+      require_all_courts_and_legislatures: true
+      check_frequency: daily
+    extended_daily:
+      jurisdictions:
+      - Singapore
+      - Japan
+      - South_Korea
+      - Australia
+      - Canada
+      - Brazil
+      - India
+      required_priorities:
+      - high
+      check_frequency: daily_or_next_business_day
+    footprint_enabled:
+      description: Enable additional jurisdictions only when the organisation's business
+        footprint or a material event warrants it.
+  pre_publication_gate:
+    require_source_state_for_every_due_source: true
+    allowed_source_status:
+    - checked
+    - unavailable
+    - not_due
+    unavailable_requires:
+    - reason
+    - likely_completeness_impact
+    - fallback_attempted
+    on_incomplete_coverage:
+      action:
+      - attempt_targeted_recheck
+      - report_specific_gap
+      public_wording: Use coverage_conclusion.
+  source_state_fields:
+  - source_name
+  - jurisdiction
+  - priority
+  - due_status
+  - checked_routes
+  - search_terms_used
+  - retrieved_at
+  - access_status
+  - unavailable_reason
+  - fallback_attempted
+  - likely_completeness_impact
+update_detection:
+  capture:
+  - retrieved_at
+  - canonical_url
+  - publication_date
+  - last_modified
+  - content_hash
+  - operative_document_url
+  material_change_requires:
+  - substantive_text_change
+  - legal_status_change
+  - effective_date_change
+  - new_operative_document
+  - revised_guidance
+  do_not_treat_as_material:
+  - navigation_change
+  - typographic_correction
+  - republished_unchanged_commentary
+  unavailable_prior_snapshot: Treat the update status as unknown; do not claim a material
+    update solely from page recency.
+language:
+  preserve_authoritative_title: true
+  verify_legal_effect_against_original_language: true
+  label_machine_translation_when_used: true
+priority_profiles:
+  default:
+    jurisdictions:
+    - EU
+    - France
+    - Ireland
+    - Italy
+    - Netherlands
+    - Spain
+    - Germany
+    - UK
+    - US
+    - California_US
+    - China
+    sectors:
+    - cross_sector
+    deadlines_within_days: 90
+  handling: Replace or extend this profile for the organisation's business footprint;
+    contextual selection relies on this configured profile.
+history:
+  cold_start: Start with verified history, disclose missing or unreadable prior deliveries.
+    Never initialize over missing expected history.
+  discovery: Backfill from last successful check after outage, label original event
+    date and 补录.
+link_verification:
+  verified: Successfully open the direct document via fetch or browser and inspect
+    issuer, document identity and supporting passage. Login screens, challenge pages,
+    search snippets and unrelated redirects fail.
+  restricted: For 403, timeout or other failure, try direct browser access or an official
+    mirror. Keep failed URLs in the audit only. Verify replacements independently.
+  publish: Apply SKILL.md claim-specific evidence rules, including separately labelled
+    exceptional media leads.
+coverage_conclusion:
+  gate: Compare the due set with the registry baseline and current profile before
+    publication. A missing row or a failed route without equivalent fallback leaves
+    coverage incomplete. Record verified alternate official routes and their scope.
+  complete_empty: 本次核查范围内，本期未发现符合推送条件的新增事项。
+  partial_empty: 已核查来源中，本期未发现符合推送条件的新增事项。未完成核查的来源包括〔来源〕。
+  partial_with_items: 核查缺口：〔来源、时段〕。
+  no_sources_checked: 本次未能完成任何到期来源核查，无法判断本期监管动态。
+  empty_definition: Evaluate daily eligibility before the item cap. Distinguish held
+    candidates from verified findings; disclose pending confirmation if it materially
+    limits the conclusion.
+due_set_rule: Filter registry sources by exact profile jurisdiction and required priority,
+  plus all registered courts and legislatures within those jurisdictions when enabled.
+  Reconcile core_daily with core_daily_expected_sources before counting completion.
+  For unavailable routes try official document collections, official mirrors or targeted
+  issuer-site search and open the result. Record any residual gap.

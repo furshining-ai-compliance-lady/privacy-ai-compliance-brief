@@ -1,0 +1,28 @@
+version: 1
+importance:
+  formula: "round((legal_effect * 0.40 + scope * 0.25 + urgency * 0.20 + novelty * 0.15) * 20)"
+  dimensions:
+    legal_effect: {5: "binding law, final high-precedent judgment, formal enforcement decision, or mandatory order", 4: "formal guidance with substantial compliance consequences or adopted rule awaiting effect", 3: "consultation, bill, investigation, or material non-binding position", 2: "policy speech, standards update, or implementation signal", 1: "commentary or routine update"}
+    scope: {5: "multi-market, extraterritorial, economy-wide, or broadly precedential", 4: "major market or multi-sector", 3: "meaningful sector or influential jurisdiction", 2: "narrow sector or organisation-specific", 1: "isolated reach"}
+    urgency: {5: "already effective, immediate response required, or deadline within 30 days", 4: "deadline within 90 days or active enforcement", 3: "deadline within 12 months", 2: "early-stage proposal", 1: "no action horizon"}
+    novelty: {5: "first-of-kind, reversal, landmark interpretation, or new regime", 4: "material clarification or new enforcement theory", 3: "meaningful incremental change", 2: "expected procedural progress", 1: "restatement or routine application"}
+priority_thresholds:
+  P0: {minimum: 90, description: critical}
+  P1: {minimum: 75, description: high}
+  P2: {minimum: 55, description: medium}
+  P3: {minimum: 0, description: background}
+confidence:
+  base: {operative_S0: 75, official_S1: 70, company_own_operative_policy: 75, company_own_announcement: 70, other: 0}
+  base_rule: Use the single strongest document directly supporting the event.
+  bonuses: {independent_S2_or_S3_corroboration: 10, evidenced_date_or_procedural_stage: 10, direct_case_or_instrument_identifier: 10}
+  independence: Award each bonus once. A republication or issuer summary of the same document earns no corroboration bonus.
+  deductions: {material_source_conflict: 25, key_legal_status_unknown: 20, anonymous_sole_origin: 25}
+  calculation: Clamp base plus earned bonuses minus deductions to 0–100, then apply the lowest applicable cap.
+  caps: {key_legal_status_unknown: 79, unresolved_material_conflict: 79, secondary_only: 79, S4_only: 49}
+  bands: {Confirmed: 85, Official_but_incomplete: 80, Developing: 60, Unverified: 0}
+  interpretation: Use the highest threshold reached. Separately record occurrence, legal effect and effective date with a citation or unknown. An unknown date by itself does not negate a verified adoption.
+selection:
+  daily: P0/P1 confidence >=80 or P2 confidence >=75 with a concrete business consequence. Rank by importance within jurisdiction. No quota.
+  enterprise_practice: For legal_effect score operational impact instead (1 publicity, 2 pilot, 3 announced material policy, 4 concrete change to deployed controls, 5 major operative change across products or markets). Record affected users, data use and evidence of rollout separately.
+  pending_media: Exceptional P0/P1 only, attributable original reporting with an accessible named statement or identifiable document. Label media report pending confirmation, attribute every claim. Exclude from confirmed count. Apply independently of numerical confidence.
+  weekly: On explicit weekly request, one labelled recap per material thread already delivered during the week. New facts follow daily verification rules.

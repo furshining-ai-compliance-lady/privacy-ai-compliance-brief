@@ -1,0 +1,47 @@
+法域,机构,主题,制度,性质,原文,补充页
+中国内地,全国人大常委会,立法,个人信息保护法,法律,https://wb.flk.npc.gov.cn/flfg/PDF/f67af9f12e1b4c83a998cf5a876ce0e4.pdf,
+中国内地,国务院,行政法规,网络数据安全管理条例,行政法规,https://app.www.gov.cn/govdata/gov/202409/30/520076/article.html,
+中国内地,国家互联网信息办公室等,部门规章,互联网信息服务算法推荐管理规定,部门规章,https://www.cac.gov.cn/2022-01/04/c_1642894606364259.htm,
+中国内地,国家互联网信息办公室等,部门规章,互联网信息服务深度合成管理规定,部门规章,https://www.cac.gov.cn/2022-12/11/c_1672221949354811.htm,
+中国内地,国家互联网信息办公室等,生成式 AI 服务,生成式人工智能服务管理暂行办法,部门规章,https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm,
+中国内地,国家互联网信息办公室等,内容标识,人工智能生成合成内容标识办法,联合发布办法,https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm,
+美国·联邦,联邦贸易委员会 FTC,消费者保护、儿童隐私,儿童在线隐私保护规则（COPPA Rule）,联邦实施规则,https://www.ftc.gov/news-events/news/press-releases/2025/01/ftc-finalizes-changes-childrens-privacy-rule-limiting-companies-ability-monetize-kids-data?trk=article-ssr-frontend-pulse_little-text-block,
+美国·联邦,卫生与公众服务部民权办公室 HHS OCR,健康信息,HIPAA Privacy Rule,部门规则,https://www.hhs.gov/hipaa/for-professionals/privacy/laws-regulations/index.html,
+美国·联邦,国家标准与技术研究院 NIST,风险管理方法,AI Risk Management Framework,自愿框架,https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-ai-rmf-10,
+美国·加州,加州隐私保护机构 CalPrivacy；州总检察长,隐私及自动化决策,CCPA（经 CPRA 修订）；ADMT 配套规章,州法及规章,https://cppa.ca.gov/regulations/ccpa_updates,
+美国·得州,得州总检察长,AI 监管,Texas Responsible Artificial Intelligence Governance Act（HB 149）,州法,https://capitol.texas.gov/billlookup/History.aspx?Bill=HB149&LegSess=89R&Sort=A,
+欧盟,欧洲议会、欧盟理事会,立法,GDPR（EU 2016/679）,条例,https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng,https://eur-lex.europa.eu/summary/EN/LEGISSUM%3A310401_2?celex=CELEX%3A32016R0679
+欧盟,欧委会 AI Office；成员国主管机关,分阶段实施、通用 AI 模型,AI Act（EU 2024/1689）,条例；逐项核实施行节点,https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng,https://digital-strategy.ec.europa.eu/en/faqs/navigating-ai-act
+英国,英国数据保护监管机构 ICO,数据保护、自动化决策,UK GDPR；Data Protection Act 2018；Data (Use and Access) Act 2025,法律及修订,https://ico.org.uk/about-the-ico/what-we-do/legislation-we-cover/data-use-and-access-act-2025/the-data-use-and-access-act-2025-duaa-summary-of-the-changes/?search=LPP,
+加拿大,加拿大隐私专员办公室 OPC,商业活动个人信息,PIPEDA,联邦法律,https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/r_o_p/?li_fat_id=b468f3ad-614c-4d93-9ad1-0a9ad3537428,
+加拿大·魁北克,魁北克信息获取委员会 CAI,省级私营部门隐私,私营部门个人信息保护法；Law 25 修订,省级法律,https://www.legisquebec.gouv.qc.ca/en/document/cs/P-39.1,https://www.legisquebec.gouv.qc.ca/en/pdf/cs/P-39.1.pdf
+加拿大,财政委员会秘书处 TBS,联邦政府行政决策,Directive on Automated Decision-Making,政府部门指令,https://www.canada.ca/en/government/system/digital-government/digital-government-innovations/responsible-use-ai/automated-decision-making/guide-scope-directive-automated-decision-making.html,
+日本,个人信息保护委员会 PPC,隐私执法,个人信息保护法 APPI,法律,https://www.ppc.go.jp/en/legal/,
+日本,内阁府、人工智能战略本部,AI 国家治理,人工知能関連技術の研究開発及び活用の推進に関する法律,法律,https://www8.cao.go.jp/cstp/ai/ai_act/ai_act.html,
+日本,经济产业省、总务省,企业 AI 指南,AI 事業者ガイドライン,行政指南,https://www.meti.go.jp/shingikai/mono_info_service/ai_shakai_jisso/20260331_report.html,
+韩国,个人信息保护委员会 PIPC,隐私、自动化决定,Personal Information Protection Act,法律,https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=C020010000&nttId=9969,
+韩国,科学技术信息通信部 MSIT,高影响 AI、透明度,AI Basic Act 及施行令,法律及施行令,https://www.msit.go.kr/eng/bbs/view.do?bbsSeqNo=42&mId=4&nttSeqNo=1214&sCode=eng,
+新加坡,个人资料保护委员会 PDPC,私营部门数据保护,Personal Data Protection Act 2012,法律,https://sso.agc.gov.sg/Act/PDPA2012,https://www.pdpc.gov.sg/-/media/files/pdpc/pdf-files/advisory-guidelines/advisory-guidelines-on-enforcement-of-dp-provisions_1oct2022.ashx
+新加坡,资讯通信媒体发展局 IMDA,企业 AI 治理,Model AI Governance Framework 系列,自愿框架,https://www.mddi.gov.sg/newsroom/singapore-launches-new-model-ai-governance-framework-for-agentic-ai--/,https://www.imda.gov.sg/-/media/imda/files/news-and-events/media-room/media-releases/2026/01/factsheet-model-ai-governance-framework-for-agentic-ai.pdf
+印度,电子信息技术部 MeitY；印度数据保护委员会 DPBI,数字个人数据、配套规则,DPDP Act 2023；DPDP Rules 2025,法律及规则；分阶段实施,https://www.meity.gov.in/static/uploads/2025/11/c56ceae6c383460ca69577428d36828b.pdf,
+印度,电子信息技术部、IndiaAI,AI 治理政策,India AI Governance Guidelines,治理指南,https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=157370&lang=1&reg=3,
+澳大利亚,澳大利亚信息专员办公室 OAIC,隐私原则、数据泄露,Privacy Act 1988；Australian Privacy Principles,联邦法律及法定原则,https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-guidelines,
+澳大利亚,澳大利亚信息专员办公室 OAIC,训练数据、生成式 AI,开发和训练生成式 AI 的隐私指南,监管指南,https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/guidance-on-privacy-and-developing-and-training-generative-ai-models,
+新西兰,新西兰隐私专员办公室 OPC,隐私原则,Privacy Act 2020,法律,https://www.legislation.govt.nz/act/public/2020/0031/latest/whole.html,https://www.privacy.org.nz/privacy-principles/3a/
+新西兰,新西兰隐私专员办公室 OPC,AI 使用与个人信息,Artificial intelligence and the Information Privacy Principles,监管指南,https://www.privacy.org.nz/assets/New-order/Resources-/Publications/Guidance-resources/AI-Guidance-Resources-/AI-and-the-Information-Privacy-Principles.pdf,
+巴西,国家数据保护机构 ANPD,隐私、自动化决策,Lei Geral de Proteção de Dados（LGPD；13.709/2018）,联邦法律,https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm?upgrade-intent=undefined,
+中国香港,个人资料私隐专员公署 PCPD,隐私执法,《个人资料（私隐）条例》（第486章）,条例,https://www.elegislation.gov.hk/hk/cap486,https://www.pcpd.org.hk/english/education_training/individuals/public_seminars/files/PDPO_eng_2022.pdf
+中国香港,个人资料私隐专员公署 PCPD,企业应用 AI,人工智能：个人资料保障模范框架,指导框架,https://www.pcpd.org.hk/english/resources_centre/publications/files/ai_protection_framework.pdf,
+中国台湾,国家科学及技术委员会,AI 治理,人工智慧基本法,法律,https://law.nstc.gov.tw/LawContent.aspx?id=GL000592,
+中国台湾,个人资料保护委员会筹备处及各目的事业主管机关（按实施公告核对）,个人资料保护,个人资料保护法,法律,https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=I0050021,
+南非,信息监管机构 Information Regulator,个人信息保护、自动化决定,Protection of Personal Information Act（POPIA）,法律,https://www.gov.za/documents/protection-personal-information-act,https://inforegulator.org.za/wp-content/uploads/2020/07/20210330-coc-CBA-notice.pdf
+瑞士,联邦数据保护和信息专员 FDPIC,个人数据、自动化决定,Federal Act on Data Protection,联邦法律,https://www.fedlex.admin.ch/eli/cc/2022/491/en,https://www.edoeb.admin.ch/en/knowing-and-asserting-my-rights
+美国·科罗拉多州,州议会；州总检察长,自动化决策立法演变,SB26-189（重订 SB24-205 的相关条款）,州法；核对版本及适用日,https://leg.colorado.gov/bills/sb26-189,
+中国内地,国家互联网信息办公室,跨境传输,促进和规范数据跨境流动规定,部门规章,https://www.cac.gov.cn/2024-03/22/c_1712776611775634.htm,
+美国·加州,加州立法机关；州总检察长,生成式 AI 训练数据透明度,AB 2013,州法,https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240AB2013,
+欧盟,欧洲数据保护委员会 EDPB,各国隐私监管机构,成员国数据保护机关目录,主管机关目录,https://www.edpb.europa.eu/about-edpb/our-members_en,
+英国,通信管理局 Ofcom,在线平台安全,Online Safety Act 2023,法律；按服务范围适用,https://www.legislation.gov.uk/ukpga/2023/50/contents,
+美国·联邦,联邦贸易委员会 FTC,不公平或欺骗性行为,FTC Act §5,联邦法律,https://www.ftc.gov/legal-library/browse/statutes/federal-trade-commission-act,
+中国内地,国家互联网信息办公室,合规审计,个人信息保护合规审计管理办法,部门规章,https://www.cac.gov.cn/2025-02/14/c_1741233507681519.htm,
+欧盟,欧委会及成员国数字服务协调机关,平台推荐系统、广告透明度,Digital Services Act（EU 2022/2065）,条例,https://eur-lex.europa.eu/eli/reg/2022/2065,
+巴西,巴西参议院、众议院,AI 综合立法进度,PL 2338/2023,立法案卷；阶段见官方流程,https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2594000,
